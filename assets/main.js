@@ -282,7 +282,7 @@
         var beat = BEAT[k][ci];
         interactive(g, "<b>" + sw(c.color, k === "third") + " " + CREATOR[k].name + " · " + c.name + "</b>Median adjusted growth " + pct(d[0]) +
           "<br>n = " + d[1] + " matched of " + d[2] + " primary events" + (beat ? "<br>" + beat + " beat their benchmark" : "") +
-          (ci === 1 && k === "own" ? "<br>13 events from 6 artists" : "") + (small ? "<br><span style='color:" + C.warn + "'>Small sample (n &lt; 10)</span>" : ""),
+          (ci === 1 && k === "own" ? "<br>From 5 artists (13 primary events, 6 artists)" : "") + (small ? "<br><span style='color:" + C.warn + "'>Small sample (n &lt; 10)</span>" : ""),
           CREATOR[k].name + ", " + c.name + ": " + pct(d[0]) + ", n " + d[1] + (small ? ", small sample" : ""), box);
       });
     });
