@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Virality · TikTok content strategy and Spotify streaming growth</title>
+<meta name="description" content="An observational music-analytics study of 37 emerging artists: how TikTok content format, creator, reach and music discussion relate to Spotify streaming growth.">
+<meta name="theme-color" content="#111827">
+<meta property="og:title" content="Beyond Virality">
+<meta property="og:description" content="TikTok content strategy and Spotify streaming growth for emerging artists. An exploratory, observational analytics project.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Beyond Virality, back to top">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="10" width="3" height="8" rx="1.5"/><rect x="7" y="6" width="3" height="12" rx="1.5"/><rect x="12" y="3" width="3" height="15" rx="1.5"/><rect x="17" y="8" width="3" height="10" rx="1.5"/></svg>
+      <span>Beyond Virality</span>
+    </a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="navlinks"><span class="sr-only">Menu</span><span aria-hidden="true" class="nav__burger"></span></button>
+    <nav aria-label="Sections">
+      <ul id="navlinks" class="nav__links">
+        <li><a href="#origin">Origin</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#findings">Findings</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#report">Power BI</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Music analytics case study · Observational · 2026</p>
+      <h1 id="hero-title">Beyond <span class="accent-word">Virality</span></h1>
+      <p class="hero__sub">TikTok content strategy and Spotify streaming growth for emerging artists.</p>
+      <p class="hero__q"><span class="hero__qlabel">The question</span> When an emerging artist's song appears on TikTok, how do the content format, the creator, the reach and the audience's attention to the music relate to the next three days of Spotify streams?</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#findings">See the findings</a>
+        <a class="btn btn--ghost" href="#report">View the Power BI report</a>
+      </div>
+    </div>
+    <figure class="hero__art" aria-labelledby="hero-art-cap">
+      <svg id="heroWindow" viewBox="0 0 470 300" role="img" aria-labelledby="hero-art-title hero-art-desc">
+        <title id="hero-art-title">Illustration of an event window</title>
+        <desc id="hero-art-desc">Seven daily stream bars. The three days before a TikTok post form the baseline, the post day is excluded, and the three days after are compared against it. Illustrative only, not real data.</desc>
+      </svg>
+      <figcaption id="hero-art-cap">How every event is read: three days before vs three days after a post. <em>Illustration, not data.</em></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <ul class="stats" aria-label="Study scope">
+      <li class="stat"><span class="stat__num" data-count="37">37</span><span class="stat__label">emerging artists, one track each</span></li>
+      <li class="stat"><span class="stat__num" data-count="318">318</span><span class="stat__label">sampled TikTok posts</span></li>
+      <li class="stat"><span class="stat__num" data-count="2892">2,892</span><span class="stat__label">track-days of Spotify streams</span></li>
+      <li class="stat"><span class="stat__num" data-count="159">159</span><span class="stat__label">primary events analysed</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ORIGIN ============ -->
+<section class="section" id="origin" aria-labelledby="origin-title">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker"><span>01</span> Origin</p>
+      <h2 id="origin-title">It started with a friend's band and a hunch.</h2>
+    </div>
+    <div class="prose">
+      <p>A friend of mine makes music. Out of curiosity I pulled the act's streaming history into Power BI and lined it up against TikTok posts that used the song.</p>
+      <div class="vignette" role="list">
+        <div class="vignette__item" role="listitem">
+          <span class="vignette__tag tag--bg">Big lifestyle clip</span>
+          <p>A large lifestyle ("bangs") clip used the song, with little visible discussion of the music in the comments. Streams declined around it.</p>
+        </div>
+        <div class="vignette__item" role="listitem">
+          <span class="vignette__tag tag--focus">Small fan concert clip</span>
+          <p>A much smaller clip filmed by a fan at a show coincided with rising streams.</p>
+        </div>
+      </div>
+      <p>That contrast raised a better question than "did it go viral?": does it matter <em>how</em> a song is used, and whether people notice the music?</p>
+      <p class="note"><strong>Motivation only.</strong> The friend's act is not part of the 37-track sample, and these anecdotes are not evidence. They are why I designed the study.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY IT MATTERS ============ -->
+<section class="section section--alt" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <p class="kicker"><span>02</span> Why it matters</p>
+    <h2 id="why-title">Seeding budgets are real. View counts can mislead.</h2>
+    <div class="cards3">
+      <article class="card">
+        <h3>Money follows TikTok</h3>
+        <p>Labels, distributors and artist-marketing teams pay creators to seed songs on TikTok. Deciding <em>which</em> posts and creators to back is a budgeting question.</p>
+      </article>
+      <article class="card">
+        <h3>Views alone may mislead</h3>
+        <p>A post can travel far while its audience ignores the song. Reach and attention to the music turned out to be different signals in this data.</p>
+      </article>
+      <article class="card">
+        <h3>A sharper read</h3>
+        <p>Comparing each post with the same track's own typical movement gives a fairer read than raw stream totals, and points to signals worth testing in a campaign.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <p class="kicker"><span>03</span> Process</p>
+    <h2 id="process-title">Small pilots first, then scale.</h2>
+    <ol class="timeline">
+      <li class="timeline__step">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Pilots 1–2</h3>
+        <p>15 artists across two pilots, testing the classes, event window and data pipeline before scaling.</p>
+      </li>
+      <li class="timeline__step">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Blind pilot</h3>
+        <p>10 posts classified blind to test whether the three content classes could be applied consistently.</p>
+      </li>
+      <li class="timeline__step">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Scale-up</h3>
+        <p>22 new artists added from a chart ranking and editorial discovery playlists, for 37 in total.</p>
+      </li>
+      <li class="timeline__step">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Classify &amp; audit</h3>
+        <p>AI-assisted classification under a frozen protocol, then human audits and rulings on the hard cases.</p>
+      </li>
+      <li class="timeline__step">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Benchmark &amp; model</h3>
+        <p>A matched benchmark for each event with enough history, then an exploratory fixed-effects regression.</p>
+      </li>
+      <li class="timeline__step">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Report</h3>
+        <p>An interactive five-page Power BI report and this write-up.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section class="section section--findings" id="findings" aria-labelledby="findings-title">
+  <div class="wrap">
+    <p class="kicker"><span>04</span> Key findings</p>
+    <h2 id="findings-title">What the data shows, and how much to trust it.</h2>
+    <p class="lede">All results are observational and exploratory. Growth figures are <strong>median adjusted 3-day growth</strong>: how much more a track grew after a post than it typically does at a similar stream level. <a href="#methods">How that works</a>.</p>
+
+    <div class="legend legend--classes" aria-label="Content classes">
+      <span class="legend__item"><i class="sw sw--focus"></i><b>Music-focused</b> the artist or song is the subject (performing, singing, studio)</span>
+      <span class="legend__item"><i class="sw sw--feat"></i><b>Music-featured</b> the song shapes the content (skits about it, dancing to it, visuals built around it)</span>
+      <span class="legend__item"><i class="sw sw--bg"></i><b>Background audio</b> the song is a soundtrack to something unrelated</span>
+    </div>
+
+    <!-- Finding A -->
+    <article class="finding" id="finding-a" aria-labelledby="fa-title">
+      <header class="finding__head">
+        <span class="finding__num">A</span>
+        <div>
+          <p class="strength strength--strong">Strong · descriptive</p>
+          <h3 id="fa-title">How a song is used differs by who posts it.</h3>
+        </div>
+      </header>
+      <div class="finding__body">
+        <div class="finding__text">
+          <p>Artists put the song at the centre: four in five of their posts are Music-focused. Third-party creators mostly use it as a soundtrack, with more than half of their posts in Background audio.</p>
+          <p class="small muted">Share of classified posts by creator type. n = 291 analysis videos.</p>
+        </div>
+        <div class="chart" id="chartMix" data-chart="mix" role="group" aria-label="100% stacked bars. Artist-owned, 132 posts: Music-focused 80.3%, Music-featured 15.9%, Background audio 3.8%. Third-party, 159 posts: Music-focused 27.7%, Music-featured 18.2%, Background audio 54.1%."></div>
+      </div>
+      <details class="table-view">
+        <summary>Show as table</summary>
+        <table>
+          <caption>Posts by creator type and content class</caption>
+          <thead><tr><th scope="col">Creator</th><th scope="col">Music-focused</th><th scope="col">Music-featured</th><th scope="col">Background audio</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Artist-owned</th><td>106 (80.3%)</td><td>21 (15.9%)</td><td>5 (3.8%)</td><td>132</td></tr>
+            <tr><th scope="row">Third-party</th><td>44 (27.7%)</td><td>29 (18.2%)</td><td>86 (54.1%)</td><td>159</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </article>
+
+    <!-- Finding B -->
+    <article class="finding" id="finding-b" aria-labelledby="fb-title">
+      <header class="finding__head">
+        <span class="finding__num">B</span>
+        <div>
+          <p class="strength strength--fail">Failed robustness check</p>
+          <h3 id="fb-title">Content format alone is not a reliable predictor.</h3>
+        </div>
+      </header>
+      <div class="finding__body finding__body--split">
+        <div>
+          <p>Pooled together, Music-featured looks like the winner. That result does not survive scrutiny: it shrinks in the discovery cohort and among isolated events, and in the regression, with track effects, creator type and other controls, content class shows no clear association (Featured vs Background +0.4%, 95% CI −17% to +22%).</p>
+          <div class="chart chart--short" id="chartPooled" data-chart="pooled" role="group" aria-label="Pooled median adjusted growth by class. Music-focused +8.0% (n 54), Music-featured +15.5% (n 25), Background audio +6.5% (n 46)."></div>
+          <p class="small muted">Pooled median adjusted growth, matched primary events (n = 125).</p>
+        </div>
+        <div>
+          <h4 class="chart-title">Music-featured under sensitivity checks</h4>
+          <div class="chart" id="chartRobust" data-chart="robust" role="group" aria-label="Music-featured median adjusted growth across checks. Pooled +15.5% n 25. Core only +15.5% n 23. Two-day window +13.6% n 27. Excluding launch week +15.5% n 25. Strict benchmark +13.8% n 9, sparse. Momentum-matched +12.5% n 12, sparse. Discovery cohort +3.5% n 7, fails. Isolated events +6.4% n 6, fails."></div>
+          <p class="small muted">Samples overlap, so the checks are not independent. Dashed line = pooled +15.5%.</p>
+        </div>
+      </div>
+      <details class="table-view">
+        <summary>Show as table</summary>
+        <table>
+          <caption>Music-featured robustness checks (median adjusted 3-day growth)</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Growth</th><th scope="col">n</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pooled</th><td>+15.5%</td><td>25</td><td>Reference</td></tr>
+            <tr><th scope="row">Core cohort only</th><td>+15.5%</td><td>23</td><td>Holds</td></tr>
+            <tr><th scope="row">Two-day window</th><td>+13.6%</td><td>27</td><td>Holds</td></tr>
+            <tr><th scope="row">Excluding launch week</th><td>+15.5%</td><td>25</td><td>Holds</td></tr>
+            <tr><th scope="row">Strict benchmark</th><td>+13.8%</td><td>9</td><td>Sparse</td></tr>
+            <tr><th scope="row">Momentum-matched</th><td>+12.5%</td><td>12</td><td>Sparse</td></tr>
+            <tr><th scope="row">Discovery cohort only</th><td>+3.5%</td><td>7</td><td>Fails</td></tr>
+            <tr><th scope="row">Isolated events only</th><td>+6.4%</td><td>6</td><td>Fails</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </article>
+
+    <!-- Finding C : centrepiece -->
+    <article class="finding finding--hero" id="finding-c" aria-labelledby="fc-title">
+      <header class="finding__head">
+        <span class="finding__num">C</span>
+        <div>
+          <p class="strength strength--explore">Exploratory, not causal</p>
+          <h3 id="fc-title">When artists build content around their own song, growth stands out.</h3>
+        </div>
+      </header>
+      <div class="duel" aria-label="Music-featured posts compared by creator">
+        <div class="duel__side duel__side--own">
+          <p class="duel__label">Artist-owned Music-featured</p>
+          <p class="duel__num">+38.0<span>%</span></p>
+          <p class="duel__meta">median adjusted growth · n = 10 matched<br>13 events from 6 artists · 9 of 10 beat their benchmark</p>
+        </div>
+        <div class="duel__vs" aria-hidden="true">vs</div>
+        <div class="duel__side duel__side--third">
+          <p class="duel__label">Third-party Music-featured</p>
+          <p class="duel__num">+3.5<span>%</span></p>
+          <p class="duel__meta">median adjusted growth · n = 15 matched<br>20 events · 8 of 15 beat their benchmark</p>
+        </div>
+      </div>
+      <div class="finding__body finding__body--split">
+        <div class="finding__text">
+          <p>These are artists' own skits, storytimes and edits built around the song, a format artists rarely use (21 of their 132 posts). In the regression, the artist-owned × Music-featured interaction is <strong>+35.9% (p ≈ 0.011)</strong> on actual growth and <strong>+35.3% (p ≈ 0.054)</strong> on benchmark-adjusted growth. The actual-growth version survives dropping each artist in turn (p 0.003–0.056); the adjusted version is less stable (p up to 0.21).</p>
+          <div class="caveat" role="note">
+            <p><strong>Read with care.</strong> Six artists is a small base, this is one of many comparisons, and artists may post concept content when they are also promoting elsewhere. Treat it as a hypothesis for a controlled test, not a promise of growth.</p>
+          </div>
+        </div>
+        <div>
+          <div class="toggle" role="group" aria-label="Show creator series">
+            <button type="button" class="toggle__btn is-on" aria-pressed="true" data-series="own"><i class="sw sw--solid"></i>Artist-owned</button>
+            <button type="button" class="toggle__btn is-on" aria-pressed="true" data-series="third"><i class="sw sw--hatch"></i>Third-party</button>
+          </div>
+          <div class="chart" id="chartCreator" data-chart="creator" role="group" aria-label="Median adjusted growth by class and creator. Artist-owned: Music-focused +11.3% (n 31), Music-featured +38.0% (n 10), Background audio +4.6% (n 5, small). Third-party: Music-focused +5.7% (n 23), Music-featured +3.5% (n 15), Background audio +7.0% (n 41)."></div>
+          <p class="small muted">Solid = artist-owned, hatched = third-party. n = matched primary events.</p>
+        </div>
+      </div>
+      <details class="table-view">
+        <summary>Show as table</summary>
+        <table>
+          <caption>Median adjusted 3-day growth by creator and class (n matched / primary)</caption>
+          <thead><tr><th scope="col">Creator</th><th scope="col">Music-focused</th><th scope="col">Music-featured</th><th scope="col">Background audio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Artist-owned</th><td>+11.3% (31/43)</td><td>+38.0% (10/13)</td><td>+4.6% (5/5)</td></tr>
+            <tr><th scope="row">Third-party</th><td>+5.7% (23/24)</td><td>+3.5% (15/20)</td><td>+7.0% (41/54)</td></tr>
+            <tr><th scope="row">Pooled</th><td>+8.0% (54)</td><td>+15.5% (25)</td><td>+6.5% (46)</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </article>
+
+    <!-- Finding D -->
+    <article class="finding" id="finding-d" aria-labelledby="fd-title">
+      <header class="finding__head">
+        <span class="finding__num">D</span>
+        <div>
+          <p class="strength strength--moderate">Moderate · small cells</p>
+          <h3 id="fd-title">Reach and music discussion are different signals.</h3>
+        </div>
+      </header>
+      <div class="finding__body finding__body--split">
+        <div>
+          <p>Across all posts, views and music talk are only weakly related. The negative link is clearest within Music-featured posts, where more-viewed posts had a lower share of comments about the music. Views are associated with growth (a post/pre stream ratio about 21% higher per 10× views, p = 0.027), and the largest adjusted growth sits where reach <em>and</em> music talk are both high. That cell is only 7 events, 6 of them artist-owned, so it overlaps finding C.</p>
+          <h4 class="chart-title" id="heat-title">Median adjusted growth by reach and music talk</h4>
+          <div class="heat" id="heatGrid" role="table" aria-labelledby="heat-title" aria-describedby="heat-note"></div>
+          <p class="small muted" id="heat-note">Reach = view terciles (low &lt; ~81K, mid 81K–452K, high &gt; 452K views). Music talk = share of sampled comments about the music. n = 121 matched primary events with a valid share. Brighter = higher growth.</p>
+        </div>
+        <div>
+          <h4 class="chart-title">Rank correlations (Spearman ρ)</h4>
+          <div class="chart chart--corr" id="chartCorr" data-chart="corr" role="group" aria-label="Spearman correlations. Views and music-comment share −0.172 (n 165). Within Music-featured −0.563 (n 31). Views and adjusted growth 0.217 (n 125). Music share and adjusted growth 0.127 (n 121)."></div>
+          <h4 class="chart-title">Median music-comment share by class</h4>
+          <div class="chart chart--short" id="chartShare" data-chart="share" role="group" aria-label="Median share of comments about the music. Music-focused 49.1% (n 74), Music-featured 13.3% (n 31), Background audio 0.0% (n 60)."></div>
+          <p class="small muted">3,938 comments reviewed across 165 posts (up to 30 per post); 1,044 were about the music. Music share on its own is not associated with growth after controls (p = 0.76).</p>
+        </div>
+      </div>
+      <details class="table-view">
+        <summary>Show as tables</summary>
+        <table>
+          <caption>Median adjusted growth by reach tier and music talk (n)</caption>
+          <thead><tr><th scope="col">Reach</th><th scope="col">Music talk &lt; 25%</th><th scope="col">Music talk ≥ 25%</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Low</th><td>+4.9% (20)</td><td>+7.9% (21)</td></tr>
+            <tr><th scope="row">Mid</th><td>+7.0% (23)</td><td>+30.0% (17)</td></tr>
+            <tr><th scope="row">High</th><td>+11.4% (33)</td><td>+86.6% (7, n &lt; 10)</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Spearman correlations</caption>
+          <thead><tr><th scope="col">Pair</th><th scope="col">ρ</th><th scope="col">n</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Views × music share</th><td>−0.172</td><td>165</td></tr>
+            <tr><th scope="row">Within Music-featured</th><td>−0.563</td><td>31</td></tr>
+            <tr><th scope="row">Views × adjusted growth</th><td>0.217</td><td>125</td></tr>
+            <tr><th scope="row">Music share × adjusted growth</th><td>0.127</td><td>121</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Median music-comment share by class</caption>
+          <thead><tr><th scope="col">Class</th><th scope="col">Share</th><th scope="col">n posts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Music-focused</th><td>49.1%</td><td>74</td></tr>
+            <tr><th scope="row">Music-featured</th><td>13.3%</td><td>31</td></tr>
+            <tr><th scope="row">Background audio</th><td>0.0%</td><td>60</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </article>
+
+    <aside class="selection" role="note" aria-labelledby="sel-title">
+      <h3 id="sel-title">One caveat behind every number</h3>
+      <p>About 70% of events in <em>every</em> class beat their benchmark. That uniformity fits a sample of top posts, which lean toward high views. So the defensible use is comparing groups with each other, never claiming "a post adds X%".</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ METHODS ============ -->
+<section class="section" id="methods" aria-labelledby="methods-title">
+  <div class="wrap">
+    <p class="kicker"><span>05</span> Methodology &amp; validation</p>
+    <h2 id="methods-title">How each result was earned.</h2>
+
+    <div class="methods">
+      <article class="mcard mcard--wide">
+        <h3>The matched benchmark, in plain English</h3>
+        <ol class="steps">
+          <li><strong>Measure the bump.</strong> Average daily streams in the three days after a post vs the three days before it (the post day itself is left out), on a log scale.</li>
+          <li><strong>Find the song's normal.</strong> Take the same track's other three-day windows within four weeks of the post, starting from a similar stream level (half to double), and use their median growth. At least 10 comparison windows are required, or no benchmark is shown.</li>
+          <li><strong>Subtract.</strong> Adjusted growth is how far the post's window beat or trailed that normal. That way a volatile song is judged against its own usual swings.</li>
+        </ol>
+        <p class="small muted">159 primary events (single post, complete window, classified video, no suspected cover); 125 had enough comparison windows for the benchmark.</p>
+      </article>
+
+      <article class="mcard">
+        <h3>AI-assisted classification, human-checked</h3>
+        <p>An AI model classified posts blind under a frozen written protocol, from video frames without hearing the audio. I audited a sample against my own labels and made rulings where definitions needed sharpening.</p>
+        <div class="audit">
+          <div class="audit__big"><span>23</span>/30</div>
+          <div class="audit__detail">
+            <p>agreement between the original AI labels and my audit labels on audited posts (76.7%)</p>
+            <p class="small muted">18/20 random audit · 5/10 second random draw, from the ranking-sourced new artists only. This is agreement on audited posts, not population accuracy.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mcard">
+        <h3>Human rule H10</h3>
+        <p>Most supplementary disagreements came from one definitional question: does dancing to a song, or building visuals around it, count as "featured"? My ruling: <strong>dancing to the song, or visuals built around it, count as Music-featured.</strong> It covered 17 posts.</p>
+        <div class="sources" aria-label="Final label source across 318 posts">
+          <div class="sources__bar" id="sourcesBar"></div>
+          <p class="small muted">Final label source across 318 posts: <i class="sw" style="background:#62D1AD"></i> AI model 242 · <i class="sw" style="background:#B8C4D2"></i> human audit or ruling 36 · <i class="sw" style="background:#F2C46D"></i> H10 rule 13 · <i class="sw" style="background:#4a5a70"></i> out of scope 27. Re-running the analysis on the original AI labels gives a similar class-level pattern.</p>
+        </div>
+      </article>
+
+      <article class="mcard">
+        <h3>The regression</h3>
+        <p>An exploratory model with track fixed effects and track-clustered standard errors (33 tracks in the main models, 26 in the benchmark-adjusted ones), controlling for creator type, release age, baseline level, pre-event momentum and nearby posts. With few clusters and many comparisons, p-values are rough guides.</p>
+      </article>
+
+      <article class="mcard">
+        <h3>Who did what</h3>
+        <p><strong>Me:</strong> the question, design decisions, classification rulings and audits, and direction of the Power BI report.<br><strong>AI assistants (ChatGPT, Claude):</strong> data collection, classification, code and statistical analysis, including proposing the matched benchmark, plus building the Power BI report and this site, under my review.</p>
+      </article>
+
+      <article class="mcard mcard--wide mcard--limits">
+        <h3>Limitations</h3>
+        <ul class="limits">
+          <li><strong>Top-posts sample.</strong> Posts are roughly the first 10 listed per song and lean toward high views, so levels probably overstate typical posts.</li>
+          <li><strong>View snapshots.</strong> One view count per post at capture time, after the growth window. A rising song may also earn more views, so the link may run both ways.</li>
+          <li><strong>Comment sampling.</strong> Up to 30 comments per post, on 165 posts.</li>
+          <li><strong>Few clusters.</strong> 26–33 tracks per main model and small cells; many comparisons were made.</li>
+          <li><strong>Observational.</strong> Other promotion can coincide with posts. Associations, not effects.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POWER BI ============ -->
+<section class="section section--alt" id="report" aria-labelledby="report-title">
+  <div class="wrap">
+    <p class="kicker"><span>06</span> Power BI report</p>
+    <h2 id="report-title">Five pages, built to be explored.</h2>
+    <p class="lede">The full analysis lives in an interactive Power BI report built on a star-schema model (tracks, dates, daily streams, events, posts), using the same palette and class names as this page.</p>
+
+    <div class="gallery">
+      <div class="gallery__tabs" role="tablist" aria-label="Report pages">
+        <button role="tab" id="tab-1" aria-controls="panel-pbi" aria-selected="true" tabindex="0" data-index="0"><span>01</span>Overview</button>
+        <button role="tab" id="tab-2" aria-controls="panel-pbi" aria-selected="false" tabindex="-1" data-index="1"><span>02</span>Track Explorer</button>
+        <button role="tab" id="tab-3" aria-controls="panel-pbi" aria-selected="false" tabindex="-1" data-index="2"><span>03</span>Content &amp; Creator</button>
+        <button role="tab" id="tab-4" aria-controls="panel-pbi" aria-selected="false" tabindex="-1" data-index="3"><span>04</span>Reach &amp; Discussion</button>
+        <button role="tab" id="tab-5" aria-controls="panel-pbi" aria-selected="false" tabindex="-1" data-index="4"><span>05</span>Methods &amp; Validation</button>
+      </div>
+      <div class="gallery__panel" id="panel-pbi" role="tabpanel" aria-labelledby="tab-1">
+        <a class="gallery__frame" id="pbiLink" href="assets/page1.png" target="_blank" rel="noopener">
+          <img id="pbiImg" src="assets/page1.png" width="1600" height="900" alt="Power BI report page 01, Overview: headline scope cards and the class mix.">
+          <span class="gallery__zoom">Open full size</span>
+        </a>
+        <p class="gallery__caption" id="pbiCaption">Headline scope (37 artists, 318 sampled posts, 291 classified videos, 2,892 track-days, 159 primary and 125 matched events) and the class mix.</p>
+      </div>
+    </div>
+    <noscript>
+      <ul class="small">
+        <li><a href="assets/page1.png">01 Overview</a></li>
+        <li><a href="assets/page2.png">02 Track Explorer</a></li>
+        <li><a href="assets/page3.png">03 Content &amp; Creator</a></li>
+        <li><a href="assets/page4.png">04 Reach &amp; Discussion</a></li>
+        <li><a href="assets/page5.png">05 Methods &amp; Validation</a></li>
+      </ul>
+    </noscript>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div class="about__mono" aria-hidden="true">AM</div>
+    <div>
+      <p class="kicker"><span>07</span> About</p>
+      <h2 id="about-title">Aiden Mintskovsky</h2>
+      <p class="prose">I'm a student at the University of Georgia's Terry College of Business, entering UGA's MS in Business Analytics. At an AT&amp;T Business internship I built Power BI reporting on customer contracts. I want to bring that work to the music industry: audience insights, streaming and artist development.</p>
+      <p class="prose">Beyond Virality is an independent project: I set the question, made the final design calls and audited the classifications, and I'm glad to walk through any part of it.</p>
+      <div class="about__links">
+        <a class="btn btn--primary" href="assets/Aiden_Mintskovsky_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/aiden-mintskovsky-a60835289" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__brand">Beyond Virality</p>
+      <p class="small muted">An observational, exploratory study. Results describe associations in one sample and do not show that any post or format is responsible for streaming changes.</p>
+    </div>
+    <div>
+      <p class="footer__h">Data</p>
+      <p class="small muted">Spotify daily streams and TikTok post lists provided by ChartEx, captured December 2026. Results are aggregates, plus one example song with names masked; no post media, commenter text or usernames.</p>
+    </div>
+    <div>
+      <p class="footer__h">Credits</p>
+      <p class="small muted">Built with assistance from AI tools under the author's direction. Not affiliated with or endorsed by TikTok, Spotify, ChartEx or any artist.</p>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <p class="small muted">© 2026 Aiden Mintskovsky</p>
+    <a class="small" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<script src="assets/main.js"></script>
+</body>
+</html>
