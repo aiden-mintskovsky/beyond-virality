@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Beyond Virality by Aiden Mintskovsky. Artists' own creative posts: +38% extra streaming growth, against +3.5% for other accounts.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
         <li><a href="#process">Process</a></li>
         <li><a href="#ai">AI</a></li>
         <li><a href="#report">Dashboard</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#about">About Me</a></li>
       </ul>
     </nav>
   </div>
@@ -54,7 +54,7 @@
       <h1 id="hero-title">Beyond <span class="accent-word">Virality</span></h1>
       <p class="byline">By <strong>Aiden Mintskovsky</strong> <span>University of Georgia</span></p>
       <p class="hero__sub">Which TikToks line up with real Spotify growth for emerging artists?</p>
-      <p class="hero__lead">I followed 37 emerging artists and compared their daily Spotify streams before and after TikToks that used their songs. AI helped me sort hundreds of videos. I made the judgment calls, then labeled 30 videos myself to test it.</p>
+      <p class="hero__lead">I analyzed the relationship between TikTok content and Spotify streaming performance across 37 emerging artists. Using AI to classify hundreds of videos and thousands of comments, I explored how content strategy, creator identity and audience attention relate to streaming growth. I personally audited and refined the AI's classifications throughout the project.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#findings">See what I found</a>
         <a class="btn btn--ghost" href="#report">Power BI dashboard</a>
@@ -88,7 +88,7 @@
         <span class="quick__num">+38%</span>
         <span class="quick__unit">extra streaming growth</span>
         <h3>Artists' own creative posts stood out</h3>
-        <p>Skits, stories and edits an artist built around their own song. The same kind of post from other accounts came with just +3.5%. An early lead: 10 posts from 5 artists.</p>
+        <p>Skits, stories and edits built around their own song are only 16% of what artists post, yet they had the strongest growth. An early lead: 10 posts from 5 artists.</p>
       </a>
       <a class="quick__card" href="#finding-2">
         <span class="quick__num">80% vs 28%</span>
@@ -154,22 +154,45 @@
           <h3 id="f1-title">Artists' own creative posts had the strongest streaming growth.</h3>
         </div>
       </header>
+      <div class="flip">
+        <p class="flip__lead">Artists devote about <strong>80% of their posts</strong> to focusing directly on their music. Yet the creative format they use far less showed the <em>strongest growth</em> in the sample.</p>
+        <div class="flip__chart" role="table" aria-label="Artists' own posts: how often each type is posted, next to its extra streaming growth">
+          <div class="flip__head" role="row"><span class="sr-only" role="columnheader">Type of post</span><span role="columnheader">How often artists post it</span><span role="columnheader">Extra streaming growth</span></div>
+          <div class="flip__row flip__row--focus" role="row">
+            <span class="flip__name" role="rowheader">Music-focused</span>
+            <span class="flip__side flip__side--l" role="cell"><b>80.3%</b><i style="--v:1"></i></span>
+            <span class="flip__side flip__side--r" role="cell"><i style="--v:.2974"></i><b>+11.3%</b></span>
+          </div>
+          <div class="flip__row flip__row--feat" role="row">
+            <span class="flip__name" role="rowheader">Music-featured</span>
+            <span class="flip__side flip__side--l" role="cell"><b>15.9%</b><i style="--v:.198"></i></span>
+            <span class="flip__side flip__side--r" role="cell"><i style="--v:1"></i><b>+38.0%</b></span>
+          </div>
+          <div class="flip__row flip__row--bg" role="row">
+            <span class="flip__name" role="rowheader">Background audio</span>
+            <span class="flip__side flip__side--l" role="cell"><b>3.8%</b><i style="--v:.0473"></i></span>
+            <span class="flip__side flip__side--r" role="cell"><i style="--v:.1211"></i><b>+4.6%</b></span>
+          </div>
+        </div>
+        <p class="small muted flip__note">Artists' own accounts only. Shares cover all 132 of their posts. Growth covers the posts I could compare fairly: 31 Music-focused, 10 Music-featured and 5 Background audio.</p>
+      </div>
+      <h4 class="duel__title">And it stood out only when the artist posted it</h4>
       <div class="duel" role="group" aria-label="Music-featured posts compared by who posted">
         <div class="duel__side duel__side--own">
-          <p class="duel__label">Posted by the artist</p>
+          <p class="duel__label">Music-featured, posted by the artist</p>
           <p class="duel__num">+38.0<span>%</span></p>
           <p class="duel__meta">extra growth. 9 of 10 posts beat the song's normal.</p>
         </div>
         <div class="duel__vs" aria-hidden="true">vs</div>
         <div class="duel__side duel__side--third">
-          <p class="duel__label">Same type, other accounts</p>
+          <p class="duel__label">Music-featured, posted by others</p>
           <p class="duel__num">+3.5<span>%</span></p>
           <p class="duel__meta">extra growth. 8 of 15 posts beat the song's normal.</p>
         </div>
       </div>
       <div class="finding__body finding__body--split">
         <div class="finding__text">
-          <p>These are Music-featured posts: skits, stories and edits that artists made around their own song. They beat artists' performance and promo clips too, which came in at +11.3%. Yet artists rarely make them: only 21 of their 132 posts.</p>
+          <p>These are Music-featured posts: skits, stories and edits that artists made around their own song. When other accounts made the same kind of post, the growth mostly wasn't there.</p>
           <p class="take"><strong>My take:</strong> a straight promo clip can feel like an ad. A creative idea gives people a reason to watch, and the song comes along with it.</p>
           <p class="small muted">This is 10 posts from 5 artists, so I'd call it a strong lead to test next, not a guarantee. Artists may also time these posts with other promotion.</p>
         </div>
@@ -385,7 +408,7 @@
     </div>
     <div class="prose">
       <p class="big">Finding that out was a big reason I built this.</p>
-      <p>Streams and views are easy to count. What a video is actually <em>about</em>, and what people say under it, takes judgment, and doing that thousands of times by hand isn't realistic for one person. AI let me do it across 318 posts and 3,938 comments in a matter of days, using written rules I could test.</p>
+      <p>Streams and views are easy to count. What a video is actually <em>about</em>, and what people say under it, takes judgment, and doing that thousands of times by hand isn't realistic for one person. AI let me do it across 318 posts and 3,938 comments, using written rules I could test. On the 30 videos I labeled myself, we agreed on 23.</p>
       <p>Picture a label scanning every post about its roster each week, spotting the videos where fans are talking about the song, or finding which creative ideas are worth repeating.</p>
       <p>It wasn't hands-off. The AI needed clear definitions, and it still made mistakes I had to catch. That mix is what I find exciting: AI for the scale, a person who knows music for the judgment.</p>
       <p>This is a passion project, built without paid subscriptions to ChartEx or Luminate. With a label's own data, it could go a lot further.</p>
@@ -494,6 +517,6 @@
 </footer>
 
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v=3"></script>
 </body>
 </html>
