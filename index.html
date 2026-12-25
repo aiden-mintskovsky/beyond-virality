@@ -3,18 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beyond Virality · TikTok content strategy and Spotify streaming growth</title>
-<meta name="description" content="An observational music-analytics study of 37 emerging artists: how TikTok content format, creator, reach and music discussion relate to Spotify streaming growth.">
+<title>Beyond Virality | Aiden Mintskovsky</title>
+<meta name="description" content="An independent music analytics case study by Aiden Mintskovsky: which TikTok posts line up with Spotify growth for 37 emerging artists.">
+<meta name="author" content="Aiden Mintskovsky">
 <meta name="theme-color" content="#111827">
-<meta property="og:title" content="Beyond Virality">
-<meta property="og:description" content="TikTok content strategy and Spotify streaming growth for emerging artists. An exploratory, observational analytics project.">
+<link rel="canonical" href="https://aiden-mintskovsky.github.io/beyond-virality/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aiden-mintskovsky.github.io/beyond-virality/">
+<meta property="og:title" content="Beyond Virality: which TikToks line up with Spotify growth?">
+<meta property="og:description" content="37 emerging artists, 318 TikToks, 3,938 comments. An independent music analytics case study by Aiden Mintskovsky.">
+<meta property="og:image" content="https://aiden-mintskovsky.github.io/beyond-virality/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beyond Virality by Aiden Mintskovsky. Artists' own creative posts: +38% extra streaming growth, against +3.5% for other accounts.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="nav__inner">
     <a class="brand" href="#top" aria-label="Beyond Virality, back to top">
       <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="10" width="3" height="8" rx="1.5"/><rect x="7" y="6" width="3" height="12" rx="1.5"/><rect x="12" y="3" width="3" height="15" rx="1.5"/><rect x="17" y="8" width="3" height="10" rx="1.5"/></svg>
@@ -23,11 +32,11 @@
     <button class="nav__toggle" aria-expanded="false" aria-controls="navlinks"><span class="sr-only">Menu</span><span aria-hidden="true" class="nav__burger"></span></button>
     <nav aria-label="Sections">
       <ul id="navlinks" class="nav__links">
-        <li><a href="#origin">Origin</a></li>
-        <li><a href="#process">Process</a></li>
+        <li><a href="#story">Story</a></li>
         <li><a href="#findings">Findings</a></li>
-        <li><a href="#methods">Methods</a></li>
-        <li><a href="#report">Power BI</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#ai">AI</a></li>
+        <li><a href="#report">Dashboard</a></li>
         <li><a href="#about">About</a></li>
       </ul>
     </nav>
@@ -41,302 +50,233 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow">Music analytics case study · Observational · 2026</p>
+      <p class="eyebrow">Independent music analytics case study</p>
       <h1 id="hero-title">Beyond <span class="accent-word">Virality</span></h1>
-      <p class="hero__sub">TikTok content strategy and Spotify streaming growth for emerging artists.</p>
-      <p class="hero__q"><span class="hero__qlabel">The question</span> When an emerging artist's song appears on TikTok, how do the content format, the creator, the reach and the audience's attention to the music relate to the next three days of Spotify streams?</p>
+      <p class="byline">By <strong>Aiden Mintskovsky</strong> <span>University of Georgia</span></p>
+      <p class="hero__sub">Which TikToks line up with real Spotify growth for emerging artists?</p>
+      <p class="hero__lead">I followed 37 emerging artists and compared their daily Spotify streams before and after TikToks that used their songs. AI helped me sort hundreds of videos. I made the judgment calls, then labeled 30 videos myself to test it.</p>
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#findings">See the findings</a>
-        <a class="btn btn--ghost" href="#report">View the Power BI report</a>
+        <a class="btn btn--primary" href="#findings">See what I found</a>
+        <a class="btn btn--ghost" href="#report">Power BI dashboard</a>
       </div>
     </div>
     <figure class="hero__art" aria-labelledby="hero-art-cap">
-      <svg id="heroWindow" viewBox="0 0 470 300" role="img" aria-labelledby="hero-art-title hero-art-desc">
-        <title id="hero-art-title">Illustration of an event window</title>
-        <desc id="hero-art-desc">Seven daily stream bars. The three days before a TikTok post form the baseline, the post day is excluded, and the three days after are compared against it. Illustrative only, not real data.</desc>
+      <p class="hero__arttitle"><span class="tagx">Example</span> Did streams grow after the TikTok?</p>
+      <svg id="heroWindow" viewBox="0 0 490 300" role="img" aria-labelledby="hero-art-title hero-art-desc">
+        <title id="hero-art-title">How each TikTok is measured</title>
+        <desc id="hero-art-desc">Example bars of daily Spotify streams: three days before a TikTok, the day it was posted, and three days after. Streams after the post are higher than the song's normal level, and that gap is the extra growth.</desc>
       </svg>
-      <figcaption id="hero-art-cap">How every event is read: three days before vs three days after a post. <em>Illustration, not data.</em></figcaption>
+      <figcaption id="hero-art-cap">For every TikTok, I compare Spotify streams in the 3 days before with the 3 days after, then with how that song normally moves.</figcaption>
     </figure>
   </div>
   <div class="wrap">
-    <ul class="stats" aria-label="Study scope">
-      <li class="stat"><span class="stat__num" data-count="37">37</span><span class="stat__label">emerging artists, one track each</span></li>
-      <li class="stat"><span class="stat__num" data-count="318">318</span><span class="stat__label">sampled TikTok posts</span></li>
-      <li class="stat"><span class="stat__num" data-count="2892">2,892</span><span class="stat__label">track-days of Spotify streams</span></li>
-      <li class="stat"><span class="stat__num" data-count="159">159</span><span class="stat__label">primary events analysed</span></li>
+    <ul class="stats" aria-label="Project size">
+      <li class="stat"><span class="stat__num" data-count="37">37</span><span class="stat__label">emerging artists</span></li>
+      <li class="stat"><span class="stat__num" data-count="318">318</span><span class="stat__label">TikTok posts</span></li>
+      <li class="stat"><span class="stat__num" data-count="3938">3,938</span><span class="stat__label">TikTok comments sorted</span></li>
+      <li class="stat"><span class="stat__num" data-count="2892">2,892</span><span class="stat__label">daily Spotify stream counts</span></li>
     </ul>
   </div>
 </section>
 
-<!-- ============ ORIGIN ============ -->
-<section class="section" id="origin" aria-labelledby="origin-title">
+<!-- ============ SHORT VERSION ============ -->
+<section class="section section--tight section--alt" id="summary" aria-labelledby="summary-title">
+  <div class="wrap">
+    <h2 id="summary-title">The short version</h2>
+    <div class="quick">
+      <a class="quick__card quick__card--lead" href="#finding-1">
+        <span class="quick__num">+38%</span>
+        <span class="quick__unit">extra streaming growth</span>
+        <h3>Artists' own creative posts stood out</h3>
+        <p>Skits, stories and edits an artist built around their own song. The same kind of post from other accounts came with just +3.5%. An early lead: 10 posts from 5 artists.</p>
+      </a>
+      <a class="quick__card" href="#finding-2">
+        <span class="quick__num">80% vs 28%</span>
+        <span class="quick__unit">of posts focused on the music</span>
+        <h3>Artists and other creators use songs differently</h3>
+        <p>80% of artists' own posts put the song front and center. For everyone else it was 28%, and more than half used it as background.</p>
+      </a>
+      <a class="quick__card" href="#finding-3">
+        <span class="quick__num">49% vs 0%</span>
+        <span class="quick__unit">of comments about the song</span>
+        <h3>Views don't show who noticed the song</h3>
+        <p>On posts about the music, about half the comments mention it. On a typical background post, none do.</p>
+      </a>
+    </div>
+    <a class="proof" href="#process"><strong>Did I just trust the AI? No.</strong> <span>I labeled 30 videos myself without seeing its answers. We agreed on 23, and I corrected the rest.</span> <b>See how I checked it</b></a>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="section" id="story" aria-labelledby="story-title">
   <div class="wrap two-col">
     <div>
-      <p class="kicker"><span>01</span> Origin</p>
-      <h2 id="origin-title">It started with a friend's band and a hunch.</h2>
+      <p class="kicker">Why I built this</p>
+      <h2 id="story-title">It started with a friend's band.</h2>
     </div>
     <div class="prose">
-      <p>A friend of mine makes music. Out of curiosity I pulled the act's streaming history into Power BI and lined it up against TikTok posts that used the song.</p>
+      <p>A friend's band took off on Spotify in November. I was curious what was behind it, so I put their streams into Power BI and lined them up with TikToks using their song. Two posts caught my eye:</p>
       <div class="vignette" role="list">
         <div class="vignette__item" role="listitem">
-          <span class="vignette__tag tag--bg">Big lifestyle clip</span>
-          <p>A large lifestyle ("bangs") clip used the song, with little visible discussion of the music in the comments. Streams declined around it.</p>
+          <span class="vignette__tag tag--bg">The bigger video</span>
+          <p>Someone cutting their bangs, with the song in the background. The comments I read were about the haircut. <strong>Streams dipped.</strong></p>
         </div>
         <div class="vignette__item" role="listitem">
-          <span class="vignette__tag tag--focus">Small fan concert clip</span>
-          <p>A much smaller clip filmed by a fan at a show coincided with rising streams.</p>
+          <span class="vignette__tag tag--focus">The smaller video</span>
+          <p>A fan's clip from a live show, with about a quarter of the views. <strong>Streams rose.</strong></p>
         </div>
       </div>
-      <p>That contrast raised a better question than "did it go viral?": does it matter <em>how</em> a song is used, and whether people notice the music?</p>
-      <p class="note"><strong>Motivation only.</strong> The friend's act is not part of the 37-track sample, and these anecdotes are not evidence. They are why I designed the study.</p>
+      <p>Two videos can't prove anything, but they left me with a question worth testing on a lot more artists: does it matter <em>how</em> a song is used, and not only how many people see it?</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ WHY IT MATTERS ============ -->
-<section class="section section--alt" id="why" aria-labelledby="why-title">
-  <div class="wrap">
-    <p class="kicker"><span>02</span> Why it matters</p>
-    <h2 id="why-title">Seeding budgets are real. View counts can mislead.</h2>
-    <div class="cards3">
-      <article class="card">
-        <h3>Money follows TikTok</h3>
-        <p>Labels, distributors and artist-marketing teams pay creators to seed songs on TikTok. Deciding <em>which</em> posts and creators to back is a budgeting question.</p>
-      </article>
-      <article class="card">
-        <h3>Views alone may mislead</h3>
-        <p>A post can travel far while its audience ignores the song. Reach and attention to the music turned out to be different signals in this data.</p>
-      </article>
-      <article class="card">
-        <h3>A sharper read</h3>
-        <p>Comparing each post with the same track's own typical movement gives a fairer read than raw stream totals, and points to signals worth testing in a campaign.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section class="section" id="process" aria-labelledby="process-title">
-  <div class="wrap">
-    <p class="kicker"><span>03</span> Process</p>
-    <h2 id="process-title">Small pilots first, then scale.</h2>
-    <ol class="timeline">
-      <li class="timeline__step">
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <h3>Pilots 1–2</h3>
-        <p>15 artists across two pilots, testing the classes, event window and data pipeline before scaling.</p>
-      </li>
-      <li class="timeline__step">
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <h3>Blind pilot</h3>
-        <p>10 posts set aside for blind classification, to test whether the three content classes could be applied consistently.</p>
-      </li>
-      <li class="timeline__step">
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <h3>Scale-up</h3>
-        <p>22 new artists added from a chart ranking and editorial discovery playlists, for 37 in total.</p>
-      </li>
-      <li class="timeline__step">
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <h3>Classify &amp; audit</h3>
-        <p>AI-assisted classification under a frozen protocol, then human audits and rulings on the hard cases.</p>
-      </li>
-      <li class="timeline__step">
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <h3>Benchmark &amp; model</h3>
-        <p>A matched benchmark for each event with enough history, then an exploratory fixed-effects regression.</p>
-      </li>
-      <li class="timeline__step">
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <h3>Report</h3>
-        <p>An interactive five-page Power BI report and this write-up.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
 <!-- ============ FINDINGS ============ -->
 <section class="section section--findings" id="findings" aria-labelledby="findings-title">
   <div class="wrap">
-    <p class="kicker"><span>04</span> Key findings</p>
-    <h2 id="findings-title">What the data shows, and how much to trust it.</h2>
-    <p class="lede">All results are observational and exploratory. Growth figures are <strong>median adjusted 3-day growth</strong>: how much more a track grew after a post than it typically does at a similar stream level. <a href="#methods">How that works</a>.</p>
+    <p class="kicker">Findings</p>
+    <h2 id="findings-title">What I found</h2>
+    <p class="lede"><strong>Extra growth</strong> means how much more a song grew in the 3 days after a TikTok than it normally does. These are patterns across 37 artists, not proof that a post caused the growth.</p>
 
-    <div class="legend legend--classes" aria-label="Content classes">
-      <span class="legend__item"><i class="sw sw--focus"></i><b>Music-focused</b> the artist or song is the subject (performing, singing, studio)</span>
-      <span class="legend__item"><i class="sw sw--feat"></i><b>Music-featured</b> the song shapes the content (skits about it, dancing to it, visuals built around it)</span>
-      <span class="legend__item"><i class="sw sw--bg"></i><b>Background audio</b> the song is a soundtrack to something unrelated</span>
+    <h3 class="legend__title">Every usable video went into one of three types</h3>
+    <p class="legend__sub">AI labeled them first, using written rules. I checked a sample and settled the hard cases.</p>
+    <div class="legend legend--classes">
+      <span class="legend__item"><i class="sw sw--focus"></i><span><b>Music-focused</b> The song or artist is the point: singing, performing, in the studio.</span></span>
+      <span class="legend__item"><i class="sw sw--feat"></i><span><b>Music-featured</b> A creative idea built around the song: a skit, a story, a dance, an edit.</span></span>
+      <span class="legend__item"><i class="sw sw--bg"></i><span><b>Background audio</b> The song plays behind something unrelated.</span></span>
     </div>
 
-    <!-- Finding A -->
-    <article class="finding" id="finding-a" aria-labelledby="fa-title">
+    <article class="finding finding--hero" id="finding-1" aria-labelledby="f1-title">
       <header class="finding__head">
-        <span class="finding__num">A</span>
+        <span class="finding__num" aria-hidden="true">1</span>
         <div>
-          <p class="strength strength--strong">Strong · descriptive</p>
-          <h3 id="fa-title">How a song is used differs by who posts it.</h3>
+          <p class="strength strength--lead">The standout</p>
+          <h3 id="f1-title">Artists' own creative posts had the strongest streaming growth.</h3>
+        </div>
+      </header>
+      <div class="duel" role="group" aria-label="Music-featured posts compared by who posted">
+        <div class="duel__side duel__side--own">
+          <p class="duel__label">Posted by the artist</p>
+          <p class="duel__num">+38.0<span>%</span></p>
+          <p class="duel__meta">extra growth. 9 of 10 posts beat the song's normal.</p>
+        </div>
+        <div class="duel__vs" aria-hidden="true">vs</div>
+        <div class="duel__side duel__side--third">
+          <p class="duel__label">Same type, other accounts</p>
+          <p class="duel__num">+3.5<span>%</span></p>
+          <p class="duel__meta">extra growth. 8 of 15 posts beat the song's normal.</p>
+        </div>
+      </div>
+      <div class="finding__body finding__body--split">
+        <div class="finding__text">
+          <p>These are Music-featured posts: skits, stories and edits that artists made around their own song. They beat artists' performance and promo clips too, which came in at +11.3%. Yet artists rarely make them: only 21 of their 132 posts.</p>
+          <p class="take"><strong>My take:</strong> a straight promo clip can feel like an ad. A creative idea gives people a reason to watch, and the song comes along with it.</p>
+          <p class="small muted">This is 10 posts from 5 artists, so I'd call it a strong lead to test next, not a guarantee. Artists may also time these posts with other promotion.</p>
+        </div>
+        <div>
+          <h4 class="chart-title">Extra growth by type and who posted</h4>
+          <div class="toggle" role="group" aria-label="Choose which accounts to show">
+            <button type="button" class="toggle__btn is-on" aria-pressed="true" data-series="own"><i class="sw sw--solid"></i>Artist's own account</button>
+            <button type="button" class="toggle__btn is-on" aria-pressed="true" data-series="third"><i class="sw sw--hatch"></i>Other accounts</button>
+          </div>
+          <div class="chart" id="chartCreator" data-chart="creator" role="group" aria-label="Typical extra growth. Artist's own account: Music-focused +11.3% (31 posts), Music-featured +38.0% (10 posts), Background audio +4.6% (5 posts). Other accounts: Music-focused +5.7% (23 posts), Music-featured +3.5% (15 posts), Background audio +7.0% (41 posts)."></div>
+        </div>
+      </div>
+      <details class="table-view">
+        <summary>The statistics behind this</summary>
+        <p>Figures are medians across 10 posts from 5 artists, out of a wider set of 13 posts from 6 artists. In a regression that accounts for each song's own level, release timing, momentum and nearby posts, the artist × Music-featured difference is +35.9% (p = 0.011) on raw growth and +35.3% (p = 0.054) on extra growth. The first holds when any one artist is removed (p 0.003 to 0.056). The second is less stable (p up to 0.21). I made many comparisons, so treat the p-values as rough guides.</p>
+        <table>
+          <caption>Typical extra growth by who posted (posts with a fair comparison / all single-post days)</caption>
+          <thead><tr><th scope="col">Creator</th><th scope="col">Music-focused</th><th scope="col">Music-featured</th><th scope="col">Background audio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Artist’s own account</th><td>+11.3% (31/43)</td><td>+38.0% (10/13)</td><td>+4.6% (5/5)</td></tr>
+            <tr><th scope="row">Other accounts</th><td>+5.7% (23/24)</td><td>+3.5% (15/20)</td><td>+7.0% (41/54)</td></tr>
+            <tr><th scope="row">Everyone</th><td>+8.0% (54)</td><td>+15.5% (25)</td><td>+6.5% (46)</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </article>
+
+    <article class="finding" id="finding-2" aria-labelledby="f2-title">
+      <header class="finding__head">
+        <span class="finding__num" aria-hidden="true">2</span>
+        <div>
+          <p class="strength strength--strong">Clear pattern</p>
+          <h3 id="f2-title">Artists and other creators use the same songs very differently.</h3>
         </div>
       </header>
       <div class="finding__body">
         <div class="finding__text">
-          <p>Artists put the song at the centre: four in five of their posts are Music-focused. Third-party creators mostly use it as a soundtrack, with more than half of their posts in Background audio.</p>
-          <p class="small muted">Share of classified posts by creator type. n = 291 analysis videos.</p>
+          <p>Artists put the song at the center of four in five posts. Other accounts mostly use it as a soundtrack. A label looking only at total posts or views would miss that difference.</p>
         </div>
-        <div class="chart" id="chartMix" data-chart="mix" role="group" aria-label="100% stacked bars. Artist-owned, 132 posts: Music-focused 80.3%, Music-featured 15.9%, Background audio 3.8%. Third-party, 159 posts: Music-focused 27.7%, Music-featured 18.2%, Background audio 54.1%."></div>
+        <div class="chart" id="chartMix" data-chart="mix" role="group" aria-label="Artist's own account, 132 posts: Music-focused 80.3%, Music-featured 15.9%, Background audio 3.8%. Other accounts, 159 posts: Music-focused 27.7%, Music-featured 18.2%, Background audio 54.1%."></div>
       </div>
-      <details class="table-view">
-        <summary>Show as table</summary>
+      <details class="table-view"><summary>Show as a table</summary>
         <table>
-          <caption>Posts by creator type and content class</caption>
+          <caption>Posts by creator type and content type</caption>
           <thead><tr><th scope="col">Creator</th><th scope="col">Music-focused</th><th scope="col">Music-featured</th><th scope="col">Background audio</th><th scope="col">Total</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Artist-owned</th><td>106 (80.3%)</td><td>21 (15.9%)</td><td>5 (3.8%)</td><td>132</td></tr>
-            <tr><th scope="row">Third-party</th><td>44 (27.7%)</td><td>29 (18.2%)</td><td>86 (54.1%)</td><td>159</td></tr>
+            <tr><th scope="row">Artist’s own account</th><td>106 (80.3%)</td><td>21 (15.9%)</td><td>5 (3.8%)</td><td>132</td></tr>
+            <tr><th scope="row">Other accounts</th><td>44 (27.7%)</td><td>29 (18.2%)</td><td>86 (54.1%)</td><td>159</td></tr>
           </tbody>
         </table>
       </details>
     </article>
 
-    <!-- Finding B -->
-    <article class="finding" id="finding-b" aria-labelledby="fb-title">
+    <article class="finding" id="finding-3" aria-labelledby="f3-title">
       <header class="finding__head">
-        <span class="finding__num">B</span>
+        <span class="finding__num" aria-hidden="true">3</span>
         <div>
-          <p class="strength strength--fail">Failed robustness check</p>
-          <h3 id="fb-title">Content format alone is not a reliable predictor.</h3>
+          <p class="strength strength--strong">Clear pattern</p>
+          <h3 id="f3-title">A view doesn't mean someone noticed the song.</h3>
         </div>
       </header>
-      <div class="finding__body finding__body--split">
-        <div>
-          <p>Pooled together, Music-featured looks like the winner. That result does not survive scrutiny: it shrinks in the discovery cohort and among isolated events, and in the regression, with track effects, creator type and other controls, content class shows no clear association (Featured vs Background +0.4%, 95% CI −17% to +22%).</p>
-          <div class="chart chart--short" id="chartPooled" data-chart="pooled" role="group" aria-label="Pooled median adjusted growth by class. Music-focused +8.0% (n 54), Music-featured +15.5% (n 25), Background audio +6.5% (n 46)."></div>
-          <p class="small muted">Pooled median adjusted growth, matched primary events (n = 125).</p>
-        </div>
-        <div>
-          <h4 class="chart-title">Music-featured under sensitivity checks</h4>
-          <div class="chart" id="chartRobust" data-chart="robust" role="group" aria-label="Music-featured median adjusted growth across checks. Pooled +15.5% n 25. Core only +15.5% n 23. Two-day window +13.6% n 27. Excluding launch week +15.5% n 25. Strict benchmark +13.8% n 9, sparse. Momentum-matched +12.5% n 12, sparse. Discovery cohort +3.5% n 7, fails. Isolated events +6.4% n 6, fails."></div>
-          <p class="small muted">Samples overlap, so the checks are not independent. Dashed line = pooled +15.5%.</p>
-        </div>
-      </div>
-      <details class="table-view">
-        <summary>Show as table</summary>
-        <table>
-          <caption>Music-featured robustness checks (median adjusted 3-day growth)</caption>
-          <thead><tr><th scope="col">Check</th><th scope="col">Growth</th><th scope="col">n</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Pooled</th><td>+15.5%</td><td>25</td><td>Reference</td></tr>
-            <tr><th scope="row">Core cohort only</th><td>+15.5%</td><td>23</td><td>Holds</td></tr>
-            <tr><th scope="row">Two-day window</th><td>+13.6%</td><td>27</td><td>Holds</td></tr>
-            <tr><th scope="row">Excluding launch week</th><td>+15.5%</td><td>25</td><td>Holds</td></tr>
-            <tr><th scope="row">Strict benchmark</th><td>+13.8%</td><td>9</td><td>Sparse</td></tr>
-            <tr><th scope="row">Momentum-matched</th><td>+12.5%</td><td>12</td><td>Sparse</td></tr>
-            <tr><th scope="row">Discovery cohort only</th><td>+3.5%</td><td>7</td><td>Fails</td></tr>
-            <tr><th scope="row">Isolated events only</th><td>+6.4%</td><td>6</td><td>Fails</td></tr>
-          </tbody>
-        </table>
-      </details>
-    </article>
-
-    <!-- Finding C : centrepiece -->
-    <article class="finding finding--hero" id="finding-c" aria-labelledby="fc-title">
-      <header class="finding__head">
-        <span class="finding__num">C</span>
-        <div>
-          <p class="strength strength--explore">Exploratory, not causal</p>
-          <h3 id="fc-title">When artists build content around their own song, growth stands out.</h3>
-        </div>
-      </header>
-      <div class="duel" aria-label="Music-featured posts compared by creator">
-        <div class="duel__side duel__side--own">
-          <p class="duel__label">Artist-owned Music-featured</p>
-          <p class="duel__num">+38.0<span>%</span></p>
-          <p class="duel__meta">median adjusted growth · n = 10 matched events from 5 artists<br>9 of 10 beat their benchmark · wider set: 13 events, 6 artists</p>
-        </div>
-        <div class="duel__vs" aria-hidden="true">vs</div>
-        <div class="duel__side duel__side--third">
-          <p class="duel__label">Third-party Music-featured</p>
-          <p class="duel__num">+3.5<span>%</span></p>
-          <p class="duel__meta">median adjusted growth · n = 15 matched<br>20 events · 8 of 15 beat their benchmark</p>
-        </div>
-      </div>
-      <div class="finding__body finding__body--split">
+      <div class="finding__body">
         <div class="finding__text">
-          <p>These are artists' own skits, storytimes and edits built around the song, a format artists rarely use (21 of their 132 posts). In the regression, the artist-owned × Music-featured interaction is <strong>+35.9% (p ≈ 0.011)</strong> on actual growth and <strong>+35.3% (p ≈ 0.054)</strong> on benchmark-adjusted growth. The actual-growth version survives dropping each artist in turn (p 0.003–0.056); the adjusted version is less stable (p up to 0.21).</p>
-          <div class="caveat" role="note">
-            <p><strong>Read with care.</strong> Five artists is a small base, this is one of many comparisons, and artists may post concept content when they are also promoting elsewhere. Treat it as a hypothesis for a controlled test, not a promise of growth.</p>
-          </div>
+          <p>I also looked at what people were saying. AI sorted 3,938 comments from 165 posts by whether they were about the song or artist's music, or about something else, like the haircut in the video.</p>
+          <p>Posts with more views did tend to line up with more growth. But the comments show something views can't: whether the audience was paying attention to the music. On their own, song comments didn't line up with growth, so I'd read them as a sign of attention, not a forecast.</p>
         </div>
         <div>
-          <div class="toggle" role="group" aria-label="Show creator series">
-            <button type="button" class="toggle__btn is-on" aria-pressed="true" data-series="own"><i class="sw sw--solid"></i>Artist-owned</button>
-            <button type="button" class="toggle__btn is-on" aria-pressed="true" data-series="third"><i class="sw sw--hatch"></i>Third-party</button>
-          </div>
-          <div class="chart" id="chartCreator" data-chart="creator" role="group" aria-label="Median adjusted growth by class and creator. Artist-owned: Music-focused +11.3% (n 31), Music-featured +38.0% (n 10), Background audio +4.6% (n 5, small). Third-party: Music-focused +5.7% (n 23), Music-featured +3.5% (n 15), Background audio +7.0% (n 41)."></div>
-          <p class="small muted">Solid = artist-owned, hatched = third-party. n = matched primary events.</p>
+          <h4 class="chart-title">Comments about the song, on a typical post</h4>
+          <div class="chart chart--short" id="chartShare" data-chart="share" role="group" aria-label="Typical share of comments about the song. Music-focused 49.1% (74 posts), Music-featured 13.3% (31 posts), Background audio 0.0% (60 posts)."></div>
         </div>
       </div>
-      <details class="table-view">
-        <summary>Show as table</summary>
+      <details class="table-view" id="heatDetails">
+        <summary>More detail: views, comments and growth together</summary>
+        <div class="finding__body finding__body--split">
+          <div>
+            <h4 class="chart-title" id="heat-title">Extra growth by views and song comments</h4>
+            <div class="heat" id="heatGrid" role="table" aria-labelledby="heat-title" aria-describedby="heat-note"></div>
+            <p class="small muted" id="heat-note">121 posts. Low is under about 81K views, high is over 452K. The +86.6% box is only 7 posts, 6 of them by artists themselves, so it overlaps with finding 1.</p>
+          </div>
+          <div>
+            <h4 class="chart-title">How closely each pair moves together</h4>
+            <div class="chart chart--corr" id="chartCorr" data-chart="corr" role="group" aria-label="Rank correlations. Views and share of song comments −0.172 (165 posts). Within Music-featured posts −0.563 (31 posts). Views and extra growth 0.217 (125 posts). Share of song comments and extra growth 0.127 (121 posts)."></div>
+            <p class="small muted">Spearman rank correlation, from −1 to 1. In the regression, 10 times more views goes with a post/pre stream ratio about 21% higher (p = 0.027). The share of song comments has no clear link to growth on its own (p = 0.76).</p>
+          </div>
+        </div>
         <table>
-          <caption>Median adjusted 3-day growth by creator and class (n matched / primary)</caption>
-          <thead><tr><th scope="col">Creator</th><th scope="col">Music-focused</th><th scope="col">Music-featured</th><th scope="col">Background audio</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Artist-owned</th><td>+11.3% (31/43)</td><td>+38.0% (10/13)</td><td>+4.6% (5/5)</td></tr>
-            <tr><th scope="row">Third-party</th><td>+5.7% (23/24)</td><td>+3.5% (15/20)</td><td>+7.0% (41/54)</td></tr>
-            <tr><th scope="row">Pooled</th><td>+8.0% (54)</td><td>+15.5% (25)</td><td>+6.5% (46)</td></tr>
-          </tbody>
-        </table>
-      </details>
-    </article>
-
-    <!-- Finding D -->
-    <article class="finding" id="finding-d" aria-labelledby="fd-title">
-      <header class="finding__head">
-        <span class="finding__num">D</span>
-        <div>
-          <p class="strength strength--moderate">Moderate · small cells</p>
-          <h3 id="fd-title">Reach and music discussion are different signals.</h3>
-        </div>
-      </header>
-      <div class="finding__body finding__body--split">
-        <div>
-          <p>Across all posts, views and music talk are only weakly related. The negative link is clearest within Music-featured posts, where more-viewed posts had a lower share of comments about the music. Views are associated with growth (a post/pre stream ratio about 21% higher per 10× views, p = 0.027), and the largest adjusted growth sits where reach <em>and</em> music talk are both high. That cell is only 7 events, 6 of them artist-owned, so it overlaps finding C.</p>
-          <h4 class="chart-title" id="heat-title">Median adjusted growth by reach and music talk</h4>
-          <div class="heat" id="heatGrid" role="table" aria-labelledby="heat-title" aria-describedby="heat-note"></div>
-          <p class="small muted" id="heat-note">Reach = view terciles (low &lt; ~81K, mid 81K–452K, high &gt; 452K views). Music talk = share of sampled comments about the music. n = 121 matched primary events with a valid share. Brighter = higher growth.</p>
-        </div>
-        <div>
-          <h4 class="chart-title">Rank correlations (Spearman ρ)</h4>
-          <div class="chart chart--corr" id="chartCorr" data-chart="corr" role="group" aria-label="Spearman correlations. Views and music-comment share −0.172 (n 165). Within Music-featured −0.563 (n 31). Views and adjusted growth 0.217 (n 125). Music share and adjusted growth 0.127 (n 121)."></div>
-          <h4 class="chart-title">Median music-comment share by class</h4>
-          <div class="chart chart--short" id="chartShare" data-chart="share" role="group" aria-label="Median share of comments about the music. Music-focused 49.1% (n 74), Music-featured 13.3% (n 31), Background audio 0.0% (n 60)."></div>
-          <p class="small muted">3,938 comments reviewed across 165 posts (up to 30 per post); 1,044 were about the music. Music share on its own is not associated with growth after controls (p = 0.76).</p>
-        </div>
-      </div>
-      <details class="table-view">
-        <summary>Show as tables</summary>
-        <table>
-          <caption>Median adjusted growth by reach tier and music talk (n)</caption>
-          <thead><tr><th scope="col">Reach</th><th scope="col">Music talk &lt; 25%</th><th scope="col">Music talk ≥ 25%</th></tr></thead>
+          <caption>Typical extra growth by views and song comments (number of posts)</caption>
+          <thead><tr><th scope="col">Views</th><th scope="col">Under 25% about the song</th><th scope="col">25% or more about the song</th></tr></thead>
           <tbody>
             <tr><th scope="row">Low</th><td>+4.9% (20)</td><td>+7.9% (21)</td></tr>
             <tr><th scope="row">Mid</th><td>+7.0% (23)</td><td>+30.0% (17)</td></tr>
-            <tr><th scope="row">High</th><td>+11.4% (33)</td><td>+86.6% (7, n &lt; 10)</td></tr>
+            <tr><th scope="row">High</th><td>+11.4% (33)</td><td>+86.6% (only 7)</td></tr>
           </tbody>
         </table>
         <table>
           <caption>Spearman correlations</caption>
           <thead><tr><th scope="col">Pair</th><th scope="col">ρ</th><th scope="col">n</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Views × music share</th><td>−0.172</td><td>165</td></tr>
+            <tr><th scope="row">Views × share of song comments</th><td>−0.172</td><td>165</td></tr>
             <tr><th scope="row">Within Music-featured</th><td>−0.563</td><td>31</td></tr>
-            <tr><th scope="row">Views × adjusted growth</th><td>0.217</td><td>125</td></tr>
-            <tr><th scope="row">Music share × adjusted growth</th><td>0.127</td><td>121</td></tr>
+            <tr><th scope="row">Views × extra growth</th><td>0.217</td><td>125</td></tr>
+            <tr><th scope="row">Share of song comments × extra growth</th><td>0.127</td><td>121</td></tr>
           </tbody>
         </table>
         <table>
-          <caption>Median music-comment share by class</caption>
-          <thead><tr><th scope="col">Class</th><th scope="col">Share</th><th scope="col">n posts</th></tr></thead>
+          <caption>Typical share of comments about the song</caption>
+          <thead><tr><th scope="col">Content type</th><th scope="col">Share</th><th scope="col">n posts</th></tr></thead>
           <tbody>
             <tr><th scope="row">Music-focused</th><td>49.1%</td><td>74</td></tr>
             <tr><th scope="row">Music-featured</th><td>13.3%</td><td>31</td></tr>
@@ -346,82 +286,119 @@
       </details>
     </article>
 
-    <aside class="selection" role="note" aria-labelledby="sel-title">
-      <h3 id="sel-title">One caveat behind every number</h3>
-      <p>About 70% of events in <em>every</em> class beat their benchmark. That uniformity fits a sample of top posts, which lean toward high views. So the defensible use is comparing groups with each other, never claiming "a post adds X%".</p>
-    </aside>
+    <article class="finding" id="finding-4" aria-labelledby="f4-title">
+      <header class="finding__head">
+        <span class="finding__num" aria-hidden="true">4</span>
+        <div>
+          <p class="strength strength--fail">What didn't hold up</p>
+          <h3 id="f4-title">No single type of video wins every time.</h3>
+        </div>
+      </header>
+      <div class="finding__body">
+        <div class="finding__text">
+          <p>At first, with everyone's posts combined, Music-featured looked like the winner. So I tried to break that result by re-running it on different slices of the data.</p>
+          <p>It shrank for artists I found through Spotify's Fresh Finds playlists, and for posts with no other TikTok close by. The type of video isn't the whole answer. What seems to matter is the mix of who posts and what they make.</p>
+        </div>
+        <div>
+          <h4 class="chart-title">Music-featured extra growth, re-tested 9 ways</h4>
+          <div class="chart" id="chartRobust" data-chart="robust" role="group" aria-label="Music-featured extra growth. All posts +15.5%, 25 posts. Original size range +15.5%, 23 posts. Without launch week +15.5%, 25 posts. No contest or big launch +12.7%, 22 posts. No live or demo versions +15.5%, 25 posts. 2 days, not 3 +13.6%, 27 posts. Closer stream match +13.8%, 9 posts. Same recent momentum +12.5%, 12 posts. Fresh Finds artists +3.5%, 7 posts, shrank. No other post nearby +6.4%, 6 posts, shrank."></div>
+        </div>
+      </div>
+      <details class="table-view">
+        <summary>Show as a table</summary>
+        <p>In the regression, which accounts for each song's own level and who posted, Music-featured shows no clear difference from Background audio (+0.4%, 95% interval −17% to +22%). Across everyone, extra growth was +8.0% for Music-focused (54 posts), +15.5% for Music-featured (25) and +6.5% for Background audio (46).</p>
+        <table>
+          <caption>Music-featured extra growth in each re-test</caption>
+          <thead><tr><th scope="col">Test</th><th scope="col">Extra growth</th><th scope="col">Posts</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">All posts</th><td>+15.5%</td><td>25</td><td>Starting point</td></tr>
+            <tr><th scope="row">Original size range</th><td>+15.5%</td><td>23</td><td>Similar</td></tr>
+            <tr><th scope="row">Without launch week</th><td>+15.5%</td><td>25</td><td>Similar</td></tr>
+            <tr><th scope="row">No contest or big launch</th><td>+12.7%</td><td>22</td><td>Similar</td></tr>
+            <tr><th scope="row">No live or demo versions</th><td>+15.5%</td><td>25</td><td>Similar</td></tr>
+            <tr><th scope="row">2 days, not 3</th><td>+13.6%</td><td>27</td><td>Similar</td></tr>
+            <tr><th scope="row">Closer stream match</th><td>+13.8%</td><td>9</td><td>Few posts</td></tr>
+            <tr><th scope="row">Same recent momentum</th><td>+12.5%</td><td>12</td><td>Similar</td></tr>
+            <tr><th scope="row">Fresh Finds artists</th><td>+3.5%</td><td>7</td><td>Shrank</td></tr>
+            <tr><th scope="row">No other post nearby</th><td>+6.4%</td><td>6</td><td>Shrank</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </article>
   </div>
 </section>
 
-<!-- ============ METHODS ============ -->
-<section class="section" id="methods" aria-labelledby="methods-title">
+<!-- ============ RECOMMENDATIONS ============ -->
+<section class="section section--alt" id="next" aria-labelledby="next-title">
   <div class="wrap">
-    <p class="kicker"><span>05</span> Methodology &amp; validation</p>
-    <h2 id="methods-title">How each result was earned.</h2>
+    <p class="kicker">What it means</p>
+    <h2 id="next-title">What I'd try at a label tomorrow</h2>
+    <ol class="recs">
+      <li><h3>Help artists make creative posts</h3><p>Test skits, stories and edits built around the song next to the usual performance and promo clips.</p></li>
+      <li><h3>Judge creators on more than views</h3><p>Check whether their audience talks about the song before paying for another post.</p></li>
+      <li><h3>Compare a song with itself</h3><p>A jump only means something next to how that song normally moves.</p></li>
+      <li><h3>Test small before spending big</h3><p>Run a planned trial across a few emerging artists, then put budget behind what holds up.</p></li>
+    </ol>
+  </div>
+</section>
 
-    <div class="methods">
-      <article class="mcard mcard--wide">
-        <h3>The matched benchmark, in plain English</h3>
-        <ol class="steps">
-          <li><strong>Measure the bump.</strong> Average daily streams in the three days after a post vs the three days before it (the post day itself is left out), on a log scale.</li>
-          <li><strong>Find the song's normal.</strong> Take the same track's other three-day windows within four weeks of the post, starting from a similar stream level (half to double), and use their median growth. At least 10 comparison windows are required, or no benchmark is shown.</li>
-          <li><strong>Compare.</strong> Adjusted growth is the ratio of the two: +40% actual against +18% typical is 1.40 ÷ 1.18, or +18.6%. That way a volatile song is judged against its own usual swings.</li>
-        </ol>
-        <p class="small muted">159 primary events (single post, complete window, classified video, no suspected cover); 125 had enough comparison windows for the benchmark.</p>
-      </article>
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <p class="kicker">Process</p>
+    <h2 id="process-title">AI did the volume. I did the checking.</h2>
+    <ol class="timeline">
+      <li class="timeline__step is-me"><span class="timeline__dot" aria-hidden="true"></span><p class="who">Me + AI</p>
+        <h3>Two pilots</h3><p>15 artists: 5 first, then 10. I went through sampled videos by hand and corrected the AI where it was wrong.</p></li>
+      <li class="timeline__step is-me"><span class="timeline__dot" aria-hidden="true"></span><p class="who">Me</p>
+        <h3>Testing the AI</h3><p>I picked apart how it labeled 10 tricky videos, made the final call on the close ones, and listened to two to confirm the song.</p></li>
+      <li class="timeline__step"><span class="timeline__dot" aria-hidden="true"></span><p class="who">AI</p>
+        <h3>Scaling up</h3><p>With the rules written down, the AI took on 22 more artists, for 37 in total.</p></li>
+      <li class="timeline__step is-me"><span class="timeline__dot" aria-hidden="true"></span><p class="who">Me</p>
+        <h3>My audit</h3><p>I labeled 30 videos without seeing the AI's answers. Where we disagreed, my label was the one I used.</p></li>
+      <li class="timeline__step"><span class="timeline__dot" aria-hidden="true"></span><p class="who">AI + me</p>
+        <h3>Fair comparison</h3><p>Each post is measured against how that same song normally moves, then stress-tested.</p></li>
+      <li class="timeline__step"><span class="timeline__dot" aria-hidden="true"></span><p class="who">AI + me</p>
+        <h3>Dashboard</h3><p>A five-page Power BI report, so anyone can explore the songs and results.</p></li>
+    </ol>
 
-      <article class="mcard">
-        <h3>AI-assisted classification, human-checked</h3>
-        <p>An AI model classified posts under a frozen written protocol, from video frames without hearing the audio. I audited a sample against my own labels and made rulings where definitions needed sharpening.</p>
-        <div class="audit">
-          <div class="audit__big"><span>23</span>/30</div>
-          <div class="audit__detail">
-            <p>agreement between the original AI labels and my audit labels on audited posts (76.7%)</p>
-            <p class="small muted">18/20 random audit · 5/10 second random draw, from the ranking-sourced new artists only. This is agreement on audited posts, not population accuracy.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="mcard">
-        <h3>Human rule H10</h3>
-        <p>Most supplementary disagreements came from one definitional question: does dancing to a song, or building visuals around it, count as "featured"? My ruling: <strong>dancing to the song, or visuals built around it, count as Music-featured.</strong> It covered 17 posts.</p>
-        <div class="sources" aria-label="Final label source across 318 posts">
-          <div class="sources__bar" id="sourcesBar"></div>
-          <p class="small muted">Final label source across 318 posts: <i class="sw" style="background:#62D1AD"></i> AI model 242 · <i class="sw" style="background:#B8C4D2"></i> human audit or ruling 36 · <i class="sw" style="background:#F2C46D"></i> H10 rule 13 · <i class="sw" style="background:#4a5a70"></i> out of scope 27. Re-running the analysis on the original AI labels gives a similar class-level pattern.</p>
-        </div>
-      </article>
-
-      <article class="mcard">
-        <h3>The regression</h3>
-        <p>An exploratory model with track fixed effects and track-clustered standard errors (33 tracks in the main models, 26 in the benchmark-adjusted ones), controlling for creator type, release age, baseline level, pre-event momentum and nearby posts. With few clusters and many comparisons, p-values are rough guides.</p>
-      </article>
-
-      <article class="mcard">
-        <h3>Who did what</h3>
-        <p><strong>Me:</strong> the question, design decisions, classification rulings and audits, and direction of the Power BI report.<br><strong>AI assistants (ChatGPT, Claude):</strong> data collection, classification, code and statistical analysis, including proposing the matched benchmark, plus building the Power BI report and this site, under my review.</p>
-      </article>
-
-      <article class="mcard mcard--wide mcard--limits">
-        <h3>Limitations</h3>
-        <ul class="limits">
-          <li><strong>Top-posts sample.</strong> Posts are roughly the first 10 listed per song and lean toward high views, so levels probably overstate typical posts.</li>
-          <li><strong>View snapshots.</strong> One view count per post at capture time, after the growth window. A rising song may also earn more views, so the link may run both ways.</li>
-          <li><strong>Comment sampling.</strong> Up to 30 comments per post, on 165 posts.</li>
-          <li><strong>Few clusters.</strong> 26–33 tracks per main model and small cells; many comparisons were made.</li>
-          <li><strong>Observational.</strong> Other promotion can coincide with posts. Associations, not effects.</li>
+    <div class="checked">
+      <div class="checked__score"><p class="checked__num">23<span> of 30</span></p><p>videos where the AI and I gave the same label in my audit</p></div>
+      <div>
+        <h3>What my checking caught</h3>
+        <ul class="ticks">
+          <li><strong>Dancing.</strong> The AI filed people dancing to a song as background. I decided that counts as featuring the song, and that rule covers 17 videos.</li>
+          <li><strong>Subtitles.</strong> It mistook big anime dialogue on screen for a creative use of the song.</li>
+          <li><strong>Lip-syncing.</strong> It worked from video frames, not sound, and missed someone mouthing the words.</li>
         </ul>
-      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI ============ -->
+<section class="section section--alt" id="ai" aria-labelledby="ai-title">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker">The bigger idea</p>
+      <h2 id="ai-title">What could AI do for music analytics?</h2>
+    </div>
+    <div class="prose">
+      <p class="big">Finding that out was a big reason I built this.</p>
+      <p>Streams and views are easy to count. What a video is actually <em>about</em>, and what people say under it, takes judgment, and doing that thousands of times by hand isn't realistic for one person. AI let me do it across 318 posts and 3,938 comments in a matter of days, using written rules I could test.</p>
+      <p>Picture a label scanning every post about its roster each week, spotting the videos where fans are talking about the song, or finding which creative ideas are worth repeating.</p>
+      <p>It wasn't hands-off. The AI needed clear definitions, and it still made mistakes I had to catch. That mix is what I find exciting: AI for the scale, a person who knows music for the judgment.</p>
+      <p>This is a passion project, built without paid subscriptions to ChartEx or Luminate. With a label's own data, it could go a lot further.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ POWER BI ============ -->
-<section class="section section--alt" id="report" aria-labelledby="report-title">
+<section class="section" id="report" aria-labelledby="report-title">
   <div class="wrap">
-    <p class="kicker"><span>06</span> Power BI report</p>
-    <h2 id="report-title">Five pages, built to be explored.</h2>
-    <p class="lede">The full analysis lives in an interactive Power BI report built on a star-schema model (tracks, dates, daily streams, events, posts), using the same palette and class names as this page.</p>
-
+    <p class="kicker">Power BI</p>
+    <h2 id="report-title">Explore the dashboard</h2>
+    <p class="lede">Previews of the five-page interactive report. Select a page, then open it full size. I'm happy to walk through the live version.</p>
     <div class="gallery">
       <div class="gallery__tabs" role="tablist" aria-label="Report pages">
         <button role="tab" id="tab-1" aria-controls="panel-pbi" aria-selected="true" tabindex="0" data-index="0"><span>01</span>Overview</button>
@@ -432,10 +409,10 @@
       </div>
       <div class="gallery__panel" id="panel-pbi" role="tabpanel" aria-labelledby="tab-1">
         <a class="gallery__frame" id="pbiLink" href="assets/page1.png" target="_blank" rel="noopener">
-          <img id="pbiImg" src="assets/page1.png" width="1600" height="900" alt="Power BI report page 01, Overview: headline scope cards and the class mix.">
+          <img id="pbiImg" src="assets/page1.webp" width="1456" height="829" loading="lazy" alt="Power BI report page 1, Overview: headline counts, content mix and the artist versus other accounts comparison.">
           <span class="gallery__zoom">Open full size</span>
         </a>
-        <p class="gallery__caption" id="pbiCaption">Headline scope (37 artists, 318 sampled posts, 291 classified videos, 2,892 track-days, 159 primary and 125 matched events) and the class mix.</p>
+        <p class="gallery__caption" id="pbiCaption">The whole project at a glance: how many artists, posts and days of streams, plus the headline comparison.</p>
       </div>
     </div>
     <noscript>
@@ -447,6 +424,43 @@
         <li><a href="assets/page5.png">05 Methods &amp; Validation</a></li>
       </ul>
     </noscript>
+
+  </div>
+</section>
+
+<!-- ============ METHODS ============ -->
+<section class="section section--tight section--alt" id="methods" aria-labelledby="methods-title">
+  <div class="wrap">
+    <h2 id="methods-title">For the data people</h2>
+    <p class="lede">How the numbers were made, and where they could be wrong.</p>
+    <div class="folds">
+      <details><summary>How extra growth is calculated</summary>
+        <ol>
+          <li>Compare average daily streams in the 3 days after a post with the 3 days before. The day of the post is left out.</li>
+          <li>Find the same song's typical 3-day change within four weeks, starting from a similar stream level (half to double). At least 10 comparison periods are needed.</li>
+          <li>Divide one by the other. Growth of +40% when +18% is typical is 1.40 ÷ 1.18, or +18.6% extra growth.</li>
+        </ol>
+        <p>Figures are medians. The main results use 159 days with a single sampled post and complete data, of which 125 had enough history for a fair comparison.</p>
+      </details>
+      <details><summary>How videos were labeled and checked</summary>
+        <p>AI labeled videos from frames and page text, using written rules. I checked a random 20 (18 matched), then 10 more from newly added artists (5 matched). Most of those misses came from the dancing question, which became a new rule. That's agreement on the videos I checked, not an accuracy score for every video.</p>
+        <p>Of 318 posts, 291 were usable videos. The rest were photo posts, unavailable or unclear.</p>
+      </details>
+      <details><summary>The regression</summary>
+        <p>A model with a separate baseline for each song (track fixed effects) and standard errors grouped by song. It accounts for who posted, time since release, stream level, recent momentum and nearby posts. Models cover 26 to 35 songs, so results are exploratory.</p>
+      </details>
+      <details><summary>What could be wrong</summary>
+        <ul>
+          <li>I sampled roughly the first 10 TikToks listed per song, which leans toward popular posts. About 70% of posts in every type beat the song's normal, so compare groups rather than reading any number as lift from a post.</li>
+          <li>Views were captured once, after the fact. A growing song may also attract more views.</li>
+          <li>Comments are a sample of up to 30 per post, on 165 posts.</li>
+          <li>I couldn't see ads, playlists or other promotion happening at the same time.</li>
+        </ul>
+      </details>
+      <details><summary>Who did what</summary>
+        <p><strong>Me:</strong> the question, the design decisions, the labeling rules and rulings, the manual audits, and direction of the dashboard. <strong>AI assistants (ChatGPT and Claude):</strong> data collection, first-pass labels, code and statistics, including proposing the comparison method, plus building the dashboard and this site under my review.</p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -455,13 +469,14 @@
   <div class="wrap about">
     <div class="about__mono" aria-hidden="true">AM</div>
     <div>
-      <p class="kicker"><span>07</span> About</p>
+      <p class="kicker">About me</p>
       <h2 id="about-title">Aiden Mintskovsky</h2>
-      <p class="prose">I'm a student at the University of Georgia's Terry College of Business, entering UGA's MS in Business Analytics. At an AT&amp;T Business internship I built Power BI reporting on customer contracts. I want to bring that work to the music industry: audience insights, streaming and artist development.</p>
-      <p class="prose">Beyond Virality is an independent project: I set the question, made the final design calls and audited the classifications, and I'm glad to walk through any part of it.</p>
+      <p class="prose">I study Management Information Systems at the University of Georgia's Terry College of Business. As an intern at AT&amp;T, I built a Power BI dashboard for contract reporting. I want to bring that work to the music industry: audience insights, streaming and artist development.</p>
+      <ul class="chips" aria-label="Used in this project"><li>Power BI</li><li>Python</li><li>Excel</li><li>Statistical analysis</li><li>AI agents</li><li>Data validation</li></ul>
       <div class="about__links">
-        <a class="btn btn--primary" href="assets/Aiden_Mintskovsky_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-        <a class="btn btn--ghost" href="https://www.linkedin.com/in/aiden-mintskovsky-a60835289" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/aiden-mintskovsky-a60835289" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--ghost" href="assets/Aiden_Mintskovsky_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn--ghost" href="mailto:aidenmint@yahoo.com">Email me</a>
       </div>
     </div>
   </div>
@@ -471,23 +486,11 @@
 
 <footer class="footer">
   <div class="wrap footer__grid">
-    <div>
-      <p class="footer__brand">Beyond Virality</p>
-      <p class="small muted">An observational, exploratory study. Results describe associations in one sample and do not show that any post or format is responsible for streaming changes.</p>
-    </div>
-    <div>
-      <p class="footer__h">Data</p>
-      <p class="small muted">Spotify daily streams and TikTok post lists provided by ChartEx, captured December 2026. Results are aggregates, plus one example song with names masked; no post media, commenter text or usernames.</p>
-    </div>
-    <div>
-      <p class="footer__h">Credits</p>
-      <p class="small muted">Built with assistance from AI tools under the author's direction. Not affiliated with or endorsed by TikTok, Spotify, ChartEx or any artist.</p>
-    </div>
+    <div><p class="footer__brand">Beyond Virality</p><p class="small muted">Patterns from one sample of artists. They don't show that any post caused a change in streams.</p></div>
+    <div><p class="footer__h">Data</p><p class="small muted">Spotify daily streams and TikTok post lists from <a href="https://chartex.com" target="_blank" rel="noopener">ChartEx</a>, captured December 2026. No usernames or comment text are shown.</p></div>
+    <div><p class="footer__h">Credits</p><p class="small muted">Built with help from AI tools under my direction. Not affiliated with or endorsed by TikTok, Spotify, ChartEx or any artist.</p></div>
   </div>
-  <div class="wrap footer__base">
-    <p class="small muted">© 2026 Aiden Mintskovsky</p>
-    <a class="small" href="#top">Back to top ↑</a>
-  </div>
+  <div class="wrap footer__base"><p class="small muted">© 2026 Aiden Mintskovsky</p><a class="small" href="#top">Back to top ↑</a></div>
 </footer>
 
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
