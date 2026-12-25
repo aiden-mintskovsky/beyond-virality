@@ -443,7 +443,7 @@
 
   /* ---------------- reveal on scroll ---------------- */
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var targets = document.querySelectorAll(".quick__card, .proof, .finding, .recs li, .timeline__step, .vignette__item, .gallery, .checked");
+    var targets = document.querySelectorAll(".quick__card, .proof, .flip, .finding, .recs li, .timeline__step, .vignette__item, .gallery, .checked");
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } });
     }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
