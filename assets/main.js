@@ -452,7 +452,7 @@
 
   /* ---------------- Power BI gallery ---------------- */
   var PAGES = [
-    { alt: "Power BI report page 1, Overview: headline counts, content mix and the artist versus other accounts comparison.", cap: "The whole project at a glance: how many artists, posts and days of streams, plus the headline comparison." },
+    { alt: "Power BI report page 1, Overview: what artists post, the extra growth for each type, and artists compared with other accounts.", cap: "The main takeaway at a glance: what artists post most, next to what came with the most growth." },
     { alt: "Power BI report page 2, Track Explorer: one song's daily Spotify streams with dots on the days TikToks were posted.", cap: "Pick any of the 37 songs and see its streams, with a dot for every TikTok. Song and account names are hidden in this preview." },
     { alt: "Power BI report page 3, Content and Creator: what artists and other accounts post, and the growth that came with it.", cap: "Who posts what, and the growth that came with it. This is where the +38% result comes from." },
     { alt: "Power BI report page 4: views compared with the share of comments about the song.", cap: "Views next to the share of comments about the song, to separate being seen from being noticed." },
@@ -465,7 +465,7 @@
     tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
     if (focus) tabs[i].focus();
     panel.setAttribute("aria-labelledby", tabs[i].id);
-    var src = "assets/page" + (i + 1) + ".webp", full = "assets/page" + (i + 1) + ".png";
+    var src = "assets/page" + (i + 1) + ".webp?v=4", full = "assets/page" + (i + 1) + ".png?v=4";
     frame.classList.add("is-swapping");
     var pre = new Image();
     pre.onload = pre.onerror = function () {
